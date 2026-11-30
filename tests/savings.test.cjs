@@ -114,25 +114,25 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
   assert.equal(S.revenue, 0); assert.equal(S.revenue_count, 0); assert.deepEqual(S.revenue_by_biz, []);
   assert.equal(S.return_full, S.net_full); assert.equal(S.return_full, -140);
   assert.equal(S.return_pro, 150);
-  // Committed ledger through Nov 23, 2026: header-only revenue, so return equals net.
-  assert.equal(data.summary.as_of, "2026-11-23");
-  assert.equal(data.summary.day, 22);
+  // Committed ledger through Nov 30, 2026: header-only revenue, so return equals net.
+  assert.equal(data.summary.as_of, "2026-11-30");
+  assert.equal(data.summary.day, 29);
   assert.equal(data.summary.days, 30);
-  assert.equal(data.summary.prorated, 220);
-  assert.equal(data.summary.total, 6526);
-  assert.equal(data.summary.hours, 199);
-  assert.equal(data.summary.credited, 132);
-  assert.equal(data.tasks.length, 159);
-  assert.equal(data.tasks.filter((t) => t.value === 0).length, 27);
+  assert.equal(data.summary.prorated, 290);
+  assert.equal(data.summary.total, 7848.5);
+  assert.equal(data.summary.hours, 237);
+  assert.equal(data.summary.credited, 161);
+  assert.equal(data.tasks.length, 199);
+  assert.equal(data.tasks.filter((t) => t.value === 0).length, 38);
   assert.equal(data.summary.revenue, 0); assert.deepEqual(data.revenue, []);
-  assert.equal(data.summary.return_full, 6226); assert.equal(data.summary.net_full, 6226);
-  assert.equal(data.summary.return_pro, 6306);
+  assert.equal(data.summary.return_full, 7548.5); assert.equal(data.summary.net_full, 7548.5);
+  assert.equal(data.summary.return_pro, 7558.5);
   assert.equal(data.summary.by_role.length, 11);
   assert.equal(data.summary.by_biz.length, 7);
   assert.deepEqual(Object.fromEntries(data.summary.by_biz.map((b) => [b.label, b.value])), {
-    BimmerQuote: 2552.5, TonnageCheck: 1477.5, ThinkOperator: 952.5, "Survival book": 577, Ops: 533, "X / social": 360, Normii: 73.5,
+    BimmerQuote: 2850, ThinkOperator: 1767.5, TonnageCheck: 1507.5, Ops: 713, "Survival book": 577, "X / social": 360, Normii: 73.5,
   });
-  for (const [label, value] of [["Web developer", 1920], ["Data analyst", 1605], ["SEO specialist", 927.5]]) {
+  for (const [label, value] of [["Web developer", 2520], ["Data analyst", 2040], ["SEO specialist", 1085]]) {
     assert.equal(data.summary.by_role.find((r) => r.label === label).value, value, label);
   }
   for (const label of ["Book layout", "Book editor", "Graphic designer", "Project manager (spec + review)", "Market research analyst", "Web developer"]) {

@@ -4,47 +4,47 @@
     "month": 1,
     "start": "2026-11-02",
     "end": "2026-12-01",
-    "as_of": "2026-11-23",
-    "day": 22,
+    "as_of": "2026-11-30",
+    "day": 29,
     "days": 30,
     "spend": 300,
     "plans": [
       200,
       100
     ],
-    "prorated": 220,
-    "total": 6526,
-    "hours": 199,
-    "credited": 132,
-    "net_full": 6226,
-    "net_pro": 6306,
-    "ratio_full": 21.753333333333334,
-    "ratio_pro": 29.663636363636364,
+    "prorated": 290,
+    "total": 7848.5,
+    "hours": 237,
+    "credited": 161,
+    "net_full": 7548.5,
+    "net_pro": 7558.5,
+    "ratio_full": 26.161666666666665,
+    "ratio_pro": 27.063793103448276,
     "by_role": [
       {
         "label": "Web developer",
-        "value": 1920,
-        "hours": 48
+        "value": 2520,
+        "hours": 63
       },
       {
         "label": "Data analyst",
-        "value": 1605,
-        "hours": 53.5
+        "value": 2040,
+        "hours": 68
       },
       {
         "label": "SEO specialist",
-        "value": 927.5,
-        "hours": 26.5
+        "value": 1085,
+        "hours": 31
+      },
+      {
+        "label": "Content writer",
+        "value": 542.5,
+        "hours": 15.5
       },
       {
         "label": "Research VA",
         "value": 520,
         "hours": 26
-      },
-      {
-        "label": "Content writer",
-        "value": 437.5,
-        "hours": 12.5
       },
       {
         "label": "Book layout",
@@ -58,8 +58,8 @@
       },
       {
         "label": "Graphic designer",
-        "value": 187.5,
-        "hours": 7.5
+        "value": 212.5,
+        "hours": 8.5
       },
       {
         "label": "Project manager (spec + review)",
@@ -80,28 +80,28 @@
     "by_biz": [
       {
         "label": "BimmerQuote",
-        "value": 2552.5,
-        "hours": 79
-      },
-      {
-        "label": "TonnageCheck",
-        "value": 1477.5,
-        "hours": 47.5
+        "value": 2850,
+        "hours": 87.5
       },
       {
         "label": "ThinkOperator",
-        "value": 952.5,
-        "hours": 27
+        "value": 1767.5,
+        "hours": 49.5
+      },
+      {
+        "label": "TonnageCheck",
+        "value": 1507.5,
+        "hours": 48.5
+      },
+      {
+        "label": "Ops",
+        "value": 713,
+        "hours": 22.5
       },
       {
         "label": "Survival book",
         "value": 577,
         "hours": 13.5
-      },
-      {
-        "label": "Ops",
-        "value": 533,
-        "hours": 16.5
       },
       {
         "label": "X / social",
@@ -117,8 +117,8 @@
     "revenue": 0,
     "revenue_count": 0,
     "revenue_by_biz": [],
-    "return_full": 6226,
-    "return_pro": 6306
+    "return_full": 7548.5,
+    "return_pro": 7558.5
   },
   "tasks": [
     {
@@ -2688,6 +2688,660 @@
       "evidence": {
         "kind": "file",
         "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Update the Grok Bot savings tracker through Nov 23 (PR #31)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 23; missed from that ledger",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #31",
+        "href": "https://github.com/mvxswell/operator/pull/31"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "SteveWillDoIt coming-soon page (PR #32)",
+      "role": "Web developer",
+      "hours": 1,
+      "rate": 40,
+      "value": 40,
+      "credit": "Full",
+      "issues": "Merged and deployed 3:29 PM ET Nov 23; missed from the last refresh",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #32",
+        "href": "https://github.com/mvxswell/operator/pull/32"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Publish 2 how-to guides: employee turnover and losing a biggest customer (PR #33)",
+      "role": "Content writer",
+      "hours": 3,
+      "rate": 35,
+      "value": 105,
+      "credit": "Full",
+      "issues": "Drafts were $0 on Nov 15; merged 10:24 PM ET Nov 23 and live",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #33",
+        "href": "https://github.com/mvxswell/operator/pull/33"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Operator Test intro early-friction fix (PR #34)",
+      "role": "Web developer",
+      "hours": 2,
+      "rate": 40,
+      "value": 80,
+      "credit": "Full",
+      "issues": "Merged 10:29 PM ET Nov 23 and live; verified on desktop and mobile Nov 30",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #34",
+        "href": "https://github.com/mvxswell/operator/pull/34"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: GSC across sites + open decisions",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi Tracker premium dashboard redesign (PR #35)",
+      "role": "Web developer",
+      "hours": 3,
+      "rate": 40,
+      "value": 120,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 24",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #35",
+        "href": "https://github.com/mvxswell/operator/pull/35"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi V2 heat tiers and bigger Magic 8-Ball (PR #36)",
+      "role": "Web developer",
+      "hours": 1.5,
+      "rate": 40,
+      "value": 60,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 24",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #36",
+        "href": "https://github.com/mvxswell/operator/pull/36"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Refresh the Togi X link preview card (PR #37)",
+      "role": "Graphic designer",
+      "hours": 1,
+      "rate": 25,
+      "value": 25,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 24",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #37",
+        "href": "https://github.com/mvxswell/operator/pull/37"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Correct Togi P&L with the latest Robinhood 3-month return (PR #38)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 24",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #38",
+        "href": "https://github.com/mvxswell/operator/pull/38"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Weekly search report (Nov 17–23 vs prior week) + ideas board update",
+      "role": "SEO specialist",
+      "hours": 1,
+      "rate": 35,
+      "value": 35,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "bot": "Normii CEO",
+      "business": "Normii",
+      "task": "IG funnel: cheat sheet behind signup, IG stats (PR #13)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Merged but not published yet (D-49); $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR (private repo)"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: GSC across sites + open decisions",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi donations tracker, donate button, X link and V2.1 badge (PR #39)",
+      "role": "Web developer",
+      "hours": 2,
+      "rate": 40,
+      "value": 80,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 25",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #39",
+        "href": "https://github.com/mvxswell/operator/pull/39"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Move Togi donations into the side-quests slot (PR #40)",
+      "role": "Web developer",
+      "hours": 0.5,
+      "rate": 40,
+      "value": 20,
+      "credit": "Full",
+      "issues": "Merged and deployed Nov 25",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #40",
+        "href": "https://github.com/mvxswell/operator/pull/40"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi SPY calls search page preview (PR #41)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "On hold; not merged; $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #41",
+        "href": "https://github.com/mvxswell/operator/pull/41"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "BimmerQuote CEO",
+      "business": "BimmerQuote",
+      "task": "Trim repair-page boilerplate and noindex thin model pages (PR #40)",
+      "role": "Web developer",
+      "hours": 3,
+      "rate": 40,
+      "value": 120,
+      "credit": "Full",
+      "issues": "Merged and live by 9:34 AM ET Nov 25 (was a draft at the last refresh)",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR (private repo)"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "Audit",
+      "business": "BimmerQuote",
+      "task": "Live audit of PR #40 after deploy (sitemap, noindex, 410s, redirects, price cards)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "Audited clean",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "Audit",
+      "business": "BimmerQuote",
+      "task": "PR accuracy review of the #41 preview (used for D-47)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "Page Scorer",
+      "business": "BimmerQuote",
+      "task": "Quality scores for the PR #41 preview (used for D-47)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "bot": "Normii CEO",
+      "business": "Normii",
+      "task": "Move the waitlist to normiiai.com and brand it Normii (PR #14)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Merged but not published yet (D-49); $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR (private repo)"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: GSC across sites + open decisions",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi Google rank check and Search Console research (togi spy calls and related terms)",
+      "role": "SEO specialist",
+      "hours": 2,
+      "rate": 35,
+      "value": 70,
+      "credit": "Full",
+      "issues": "Delivered on request; reused in the Nov 30 week-plan audit",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi page-1 plan and headlines/daily recap proposal",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Plan picks still open; $0 until used",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Switch the Togi tracker to the $6K to $1M Robinhood challenge (PR #42)",
+      "role": "Web developer",
+      "hours": 2,
+      "rate": 40,
+      "value": 80,
+      "credit": "Full",
+      "issues": "Merged and deployed 11:30 PM ET Nov 26",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #42",
+        "href": "https://github.com/mvxswell/operator/pull/42"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: open decisions (GSC pull failed)",
+      "role": "Data analyst",
+      "hours": 0.5,
+      "rate": 30,
+      "value": 15,
+      "credit": "Full",
+      "issues": "No fresh GSC data that day",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "bot": "BimmerQuote CEO",
+      "business": "BimmerQuote",
+      "task": "Audit follow-ups + E46 cited model-year changes (PR #41)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Merged 11:22 PM ET Nov 26; not deployed yet (D-48); $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR (private repo)"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: GSC across sites + open decisions",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: GSC across sites + open decisions",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "BimmerQuote CEO",
+      "business": "BimmerQuote",
+      "task": "Search Console indexing requests for 5 pages (approved one a day)",
+      "role": "SEO specialist",
+      "hours": 0.5,
+      "rate": 35,
+      "value": 17.5,
+      "credit": "Full",
+      "issues": "Home, f30, e90, e46, g05 accepted Nov 25–29",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "TonnageCheck CEO",
+      "business": "TonnageCheck",
+      "task": "Read-only URL Inspection of all 42 sitemap URLs",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "7 indexed, 33 crawled not indexed, 2 unknown; report only",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "BimmerQuote CEO",
+      "business": "BimmerQuote",
+      "task": "Reader-facing rewrite of two notes (PR #42)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Not merged (D-50 open); $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR (private repo)"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "Audit",
+      "business": "BimmerQuote",
+      "task": "PR accuracy review and quality scores for the #42 preview",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Decision D-50 still open; $0 until used",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "TonnageCheck CEO",
+      "business": "TonnageCheck",
+      "task": "3-ton intent split: size choice vs replacement pricing (PR #44)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Not merged; $0 until used",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #44",
+        "href": "https://github.com/mvxswell/tonnagecheck/pull/44"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "Audit",
+      "business": "TonnageCheck",
+      "task": "PR accuracy review and quality scores for the #44 preview",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "PR not merged; $0 until used",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "BMW CEO",
+      "business": "BMW",
+      "task": "E46 M3 comps refresh to 380 verified sales (local only)",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Not used yet; $0 until used",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "bot": "Normii CEO",
+      "business": "Normii",
+      "task": "Week 3 IG plan and talking points",
+      "role": "(no credit)",
+      "hours": 0,
+      "rate": 0,
+      "value": 0,
+      "credit": "None",
+      "issues": "Not posted yet; $0 until used",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Morning rundown: open decisions (GSC pull failed)",
+      "role": "Data analyst",
+      "hours": 0.5,
+      "rate": 30,
+      "value": 15,
+      "credit": "Full",
+      "issues": "No fresh GSC data that day",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Week-plan audit: live PR #34 quiz check (desktop + mobile), /togi/ query and page sources, guide indexing, keep-alive",
+      "role": "Data analyst",
+      "hours": 1.5,
+      "rate": 30,
+      "value": 45,
+      "credit": "Full",
+      "issues": "Read-only; fresh GSC pull failed, used Nov 26 data",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Site health crawl and report",
+      "role": "SEO specialist",
+      "hours": 1,
+      "rate": 35,
+      "value": 35,
+      "credit": "Full",
+      "issues": "Report only; nothing on the site changed",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Update the Grok Bot savings tracker through Nov 30 (PR #43)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "pr",
+        "label": "PR #43",
+        "href": "https://github.com/mvxswell/operator/pull/43"
       }
     }
   ],
