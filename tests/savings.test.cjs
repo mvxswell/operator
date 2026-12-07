@@ -22,11 +22,17 @@ test("committed savings JSON is valid and its totals add up", () => {
   assert.equal(lib.isSavingsData(data), true);
   const S = data.summary;
   const sum = (xs, k) => xs.reduce((a, x) => a + x[k], 0);
-  assert.equal(S.total, sum(data.tasks, "value"));
-  assert.equal(S.hours, sum(data.tasks, "hours"));
-  assert.equal(S.credited, data.tasks.filter((t) => t.value > 0).length);
-  assert.equal(Math.round(sum(S.by_role, "value") * 100), Math.round(S.total * 100));
-  assert.equal(Math.round(sum(S.by_biz, "value") * 100), Math.round(S.total * 100));
+  const inMonth = (sumry) => data.tasks.filter((t) => sumry.start <= t.date && t.date <= sumry.as_of);
+  const check = (sumry) => {
+    const rows = inMonth(sumry);
+    assert.equal(sumry.total, sum(rows, "value"));
+    assert.equal(sumry.hours, sum(rows, "hours"));
+    assert.equal(sumry.credited, rows.filter((t) => t.value > 0).length);
+    assert.equal(Math.round(sum(sumry.by_role, "value") * 100), Math.round(sumry.total * 100));
+    assert.equal(Math.round(sum(sumry.by_biz, "value") * 100), Math.round(sumry.total * 100));
+  };
+  check(S);
+  for (const h of data.history ?? []) check(h);
   for (const t of data.tasks) assert.equal(t.value, Math.round(t.hours * t.rate * 100) / 100);
   assert.equal(S.spend, 300);
   assert.deepEqual(S.plans, [200, 100]);
@@ -101,7 +107,7 @@ test("0 and 1 rows render a Month 1 in-progress state", async () => {
   assert.equal(lib.monthStatus({ ...one.summary, day: 30 }).label, "Month 1 complete · 30 days");
   const page = fs.readFileSync("src/components/savings/GrokBotSavings.tsx", "utf8");
   assert.match(page, /No tasks logged yet\./);
-  assert.match(page, /hasValue \?/);
+  assert.match(page, /s\.total > 0/);
 });
 
 const REV_HEADER = "date,business,source,amount,evidence,notes\n";
@@ -114,33 +120,56 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
   assert.equal(S.revenue, 0); assert.equal(S.revenue_count, 0); assert.deepEqual(S.revenue_by_biz, []);
   assert.equal(S.return_full, S.net_full); assert.equal(S.return_full, -140);
   assert.equal(S.return_pro, 150);
-  // Committed ledger through Nov 30, 2026: header-only revenue, so return equals net.
-  assert.equal(data.summary.as_of, "2026-11-30");
-  assert.equal(data.summary.day, 29);
+  // Committed ledger through Dec 7, 2026: Month 2 in progress, Month 1 closed. Header-only revenue, so return equals net.
+  assert.equal(data.summary.month, 2);
+  assert.equal(data.summary.as_of, "2026-12-07");
+  assert.equal(data.summary.day, 6);
   assert.equal(data.summary.days, 30);
-  assert.equal(data.summary.prorated, 290);
-  assert.equal(data.summary.total, 7848.5);
-  assert.equal(data.summary.hours, 237);
-  assert.equal(data.summary.credited, 161);
-  assert.equal(data.tasks.length, 199);
-  assert.equal(data.tasks.filter((t) => t.value === 0).length, 38);
+  assert.equal(data.summary.prorated, 60);
+  assert.equal(data.summary.total, 592.5);
+  assert.equal(data.summary.hours, 18.5);
+  assert.equal(data.summary.credited, 17);
+  assert.equal(data.tasks.length, 225);
+  assert.equal(data.tasks.filter((t) => t.value === 0).length, 40);
   assert.equal(data.summary.revenue, 0); assert.deepEqual(data.revenue, []);
-  assert.equal(data.summary.return_full, 7548.5); assert.equal(data.summary.net_full, 7548.5);
-  assert.equal(data.summary.return_pro, 7558.5);
-  assert.equal(data.summary.by_role.length, 11);
-  assert.equal(data.summary.by_biz.length, 7);
+  assert.equal(data.summary.return_full, 292.5); assert.equal(data.summary.net_full, 292.5);
+  assert.equal(data.summary.return_pro, 532.5);
+  assert.equal(data.summary.by_role.length, 3);
+  assert.equal(data.summary.by_biz.length, 4);
   assert.deepEqual(Object.fromEntries(data.summary.by_biz.map((b) => [b.label, b.value])), {
-    BimmerQuote: 2850, ThinkOperator: 1767.5, TonnageCheck: 1507.5, Ops: 713, "Survival book": 577, "X / social": 360, Normii: 73.5,
+    TonnageCheck: 240, Ops: 165, ThinkOperator: 135, BimmerQuote: 52.5,
   });
-  for (const [label, value] of [["Web developer", 2520], ["Data analyst", 2040], ["SEO specialist", 1085]]) {
+  for (const [label, value] of [["Data analyst", 420], ["Web developer", 120], ["SEO specialist", 52.5]]) {
     assert.equal(data.summary.by_role.find((r) => r.label === label).value, value, label);
   }
+  assert.equal((data.history ?? []).length, 1);
+  const M1 = data.history[0];
+  assert.equal(M1.month, 1);
+  assert.equal(M1.as_of, "2026-12-01");
+  assert.equal(M1.day, 30);
+  assert.equal(M1.days, 30);
+  assert.equal(M1.prorated, 300);
+  assert.equal(M1.total, 8076);
+  assert.equal(M1.hours, 243.5);
+  assert.equal(M1.credited, 168);
+  assert.equal(M1.revenue, 0);
+  assert.equal(M1.return_full, 7776); assert.equal(M1.net_full, 7776);
+  assert.equal(M1.by_role.length, 11);
+  assert.equal(M1.by_biz.length, 7);
+  assert.deepEqual(Object.fromEntries(M1.by_biz.map((b) => [b.label, b.value])), {
+    BimmerQuote: 3062.5, ThinkOperator: 1767.5, TonnageCheck: 1507.5, Ops: 728, "Survival book": 577, "X / social": 360, Normii: 73.5,
+  });
+  for (const [label, value] of [["Web developer", 2620], ["Data analyst", 2115], ["SEO specialist", 1137.5]]) {
+    assert.equal(M1.by_role.find((r) => r.label === label).value, value, label);
+  }
   for (const label of ["Book layout", "Book editor", "Graphic designer", "Project manager (spec + review)", "Market research analyst", "Web developer"]) {
-    assert.ok(data.summary.by_role.some((r) => r.label === label), label);
+    assert.ok(M1.by_role.some((r) => r.label === label), label);
   }
   for (const label of ["Survival book", "Ops", "Normii"]) {
-    assert.ok(data.summary.by_biz.some((b) => b.label === label), label);
+    assert.ok(M1.by_biz.some((b) => b.label === label), label);
   }
+  assert.equal(lib.monthStatus(M1).label, "Month 1 complete · 30 days");
+  assert.equal(lib.monthStatus(data.summary).label, "Month 2 in progress · Day 6 of 30");
 });
 
 test("revenue: header-only file is valid and counts nothing", async () => {
@@ -187,7 +216,7 @@ test("revenue: rows with amount <= 0, a bad amount, or no evidence are rejected"
 test("page keeps savings and revenue separate and labels total return", () => {
   const page = fs.readFileSync("src/components/savings/GrokBotSavings.tsx", "utf8");
   for (const label of [">Spend<", ">Savings <", ">Revenue earned<", ">Total return<"]) assert.ok(page.includes(label), label);
-  assert.match(page, /savings \+ revenue − \{usd\(S\.spend\)\}/);
+  assert.match(page, /savings \+ revenue − \{usd\(s\.spend\)\}/);
   assert.match(page, /\{data\.revenue\.length \? \(/, "ledger only renders with entries");
   assert.match(page, /Revenue counts only money actually received, with evidence/);
   assert.match(page, /Pending, invoiced, pledged or projected money never counts/);

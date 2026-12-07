@@ -74,16 +74,52 @@ export function publicEvidence(evidence, publicRepos = []) {
 }
 
 /**
- * Same math as build_roi.py main(): rows dated start..as_of, value = round(hours * rate, 2),
+ * Same math as build_roi.py main(), per billed month: rows dated start..as_of, value = round(hours * rate, 2),
  * totals summed in CSV order, role/business breakdowns over rows with value > 0 sorted by value desc.
+ * config.months lists every billed month; summary is the month that contains as_of (or the latest
+ * started month). Earlier finished months are returned as history. Tasks include every month
+ * from the first start through as_of.
  */
-export function buildSavings(csvRows, config, asOfArg, revenueRows = []) {
-  const M = config.month;
-  const today = asOfArg ?? todayET();
-  const asOf = today < M.start ? M.start : today > M.end ? M.end : today;
+export function monthWindows(config) {
+  const list = (config.months?.length ? config.months : [config.month]).map((m) => ({ ...m }));
+  return list.sort((a, b) => a.start.localeCompare(b.start));
+}
+
+function summarizeMonth(M, monthRows, monthRevenue, asOf) {
+  const monthAsOf = asOf < M.start ? M.start : asOf > M.end ? M.end : asOf;
   const days = Math.round((day(M.end) - day(M.start)) / 864e5) + 1;
-  const dayN = Math.round((day(asOf) - day(M.start)) / 864e5) + 1;
+  const dayN = Math.round((day(monthAsOf) - day(M.start)) / 864e5) + 1;
   const prorated = (M.spend * dayN) / days;
+  const total = monthRows.reduce((a, r) => a + r.value, 0);
+  const hours = monthRows.reduce((a, r) => a + r.hours, 0);
+  const agg = (key) => {
+    const m = new Map();
+    for (const r of monthRows) if (r.value > 0) {
+      const v = m.get(r[key]) ?? { label: r[key], value: 0, hours: 0 };
+      v.value += r.value; v.hours += r.hours; m.set(r[key], v);
+    }
+    return [...m.values()].sort((a, b) => b.value - a.value);
+  };
+  const revTotal = round2(monthRevenue.reduce((a, r) => a + r.amount, 0));
+  const revByBiz = new Map();
+  for (const r of monthRevenue) revByBiz.set(r.business, (revByBiz.get(r.business) ?? 0) + r.amount);
+  return {
+    month: M.n, start: M.start, end: M.end, as_of: monthAsOf, day: dayN, days, spend: M.spend, plans: M.plans,
+    prorated: round2(prorated), total, hours, credited: monthRows.filter((r) => r.value > 0).length,
+    net_full: total - M.spend, net_pro: total - round2(prorated),
+    ratio_full: M.spend ? total / M.spend : 0, ratio_pro: prorated ? total / round2(prorated) : 0,
+    by_role: agg("role"), by_biz: agg("business"),
+    revenue: revTotal, revenue_count: monthRevenue.length,
+    revenue_by_biz: [...revByBiz].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value),
+    return_full: round2(total + revTotal - M.spend), return_pro: round2(total + revTotal - prorated),
+  };
+}
+
+export function buildSavings(csvRows, config, asOfArg, revenueRows = []) {
+  const months = monthWindows(config);
+  const first = months[0], last = months[months.length - 1];
+  const today = asOfArg ?? todayET();
+  const asOf = today < first.start ? first.start : today > last.end ? last.end : today;
   const rateBy = Object.fromEntries(config.rates.map((r) => [r.role, r]));
   const problems = [];
 
@@ -92,7 +128,7 @@ export function buildSavings(csvRows, config, asOfArg, revenueRows = []) {
     const line = i + 2;
     for (const c of COLUMNS) if (!(c in r)) throw new Error(`CSV is missing column "${c}"`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) throw new Error(`line ${line}: bad date "${r.date}"`);
-    if (!(M.start <= r.date && r.date <= asOf)) return;
+    if (!(first.start <= r.date && r.date <= asOf)) return;
     const hours = Number(r.hours), rate = Number(r.rate);
     if (!Number.isFinite(hours) || !Number.isFinite(rate) || hours < 0 || rate < 0) throw new Error(`line ${line}: hours/rate must be numbers`);
     const value = round2(hours * rate);
@@ -104,35 +140,24 @@ export function buildSavings(csvRows, config, asOfArg, revenueRows = []) {
     rows.push({ date: r.date, bot: r.bot, business: r.business, task: r.task, role: r.role, hours, rate, value, credit: r.credit, issues: r.issues, evidence: publicEvidence(r.evidence, config.publicRepos) });
   });
 
-  const total = rows.reduce((a, r) => a + r.value, 0);
-  const hours = rows.reduce((a, r) => a + r.hours, 0);
-  const agg = (key) => {
-    const m = new Map();
-    for (const r of rows) if (r.value > 0) {
-      const v = m.get(r[key]) ?? { label: r[key], value: 0, hours: 0 };
-      v.value += r.value; v.hours += r.hours; m.set(r[key], v);
-    }
-    return [...m.values()].sort((a, b) => b.value - a.value);
-  };
-  const revenue = buildRevenue(revenueRows, config, M.start, asOf);
-  const revTotal = round2(revenue.reduce((a, r) => a + r.amount, 0));
-  const revByBiz = new Map();
-  for (const r of revenue) revByBiz.set(r.business, (revByBiz.get(r.business) ?? 0) + r.amount);
+  const started = months.filter((m) => m.start <= asOf);
+  const current = started[started.length - 1];
+  const historyMonths = started.filter((m) => m.n !== current.n);
+  const inWindow = (list, start, end) => list.filter((r) => start <= r.date && r.date <= end);
+  const allRevenue = buildRevenue(revenueRows, config, first.start, asOf);
+  const summaries = started.map((m) => {
+    const end = asOf < m.end ? asOf : m.end;
+    return summarizeMonth(m, inWindow(rows, m.start, end), inWindow(allRevenue, m.start, end), asOf);
+  });
+  const summary = summaries.find((s) => s.month === current.n);
+  const history = summaries.filter((s) => s.month !== current.n);
   const usedSources = new Set(config.rates.map((r) => r.source));
-  const summary = {
-    month: M.n, start: M.start, end: M.end, as_of: asOf, day: dayN, days, spend: M.spend, plans: M.plans,
-    prorated: round2(prorated), total, hours, credited: rows.filter((r) => r.value > 0).length,
-    net_full: total - M.spend, net_pro: total - round2(prorated),
-    ratio_full: M.spend ? total / M.spend : 0, ratio_pro: prorated ? total / round2(prorated) : 0,
-    by_role: agg("role"), by_biz: agg("business"),
-    revenue: revTotal, revenue_count: revenue.length,
-    revenue_by_biz: [...revByBiz].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value),
-    return_full: round2(total + revTotal - M.spend), return_pro: round2(total + revTotal - prorated),
-  };
+  const revenue = inWindow(allRevenue, current.start, summary.as_of);
   return {
     data: {
       _generated: "by scripts/sync-savings.mjs from grokbot_roi.csv. Do not edit by hand.",
       summary,
+      history,
       tasks: rows,
       revenue,
       misses: (config.misses ?? []).filter((m) => m.date <= asOf),
@@ -197,7 +222,8 @@ function main(argv) {
   for (const p of problems) console.warn(`savings:sync: ${p}`);
   writeFileSync(OUT_PATH, JSON.stringify(data, null, 2) + "\n");
   const S = data.summary;
-  console.log(`savings:sync: ${data.tasks.length} rows, day ${S.day} of ${S.days} (as of ${S.as_of}); value $${S.total.toFixed(2)}, ${S.hours} h, ${S.credited} credited; spend $${S.spend} ($${S.prorated} prorated); revenue $${S.revenue.toFixed(2)} (${S.revenue_count}); return $${S.return_full.toFixed(2)}`);
+  const hist = (data.history ?? []).map((h) => `month ${h.month} final $${h.total.toFixed(2)} return $${h.return_full.toFixed(2)}`).join("; ");
+  console.log(`savings:sync: ${data.tasks.length} rows, month ${S.month} day ${S.day} of ${S.days} (as of ${S.as_of}); value $${S.total.toFixed(2)}, ${S.hours} h, ${S.credited} credited; spend $${S.spend} ($${S.prorated} prorated); revenue $${S.revenue.toFixed(2)} (${S.revenue_count}); return $${S.return_full.toFixed(2)}${hist ? `; ${hist}` : ""}`);
   if (problems.length) process.exitCode = 1;
 }
 
