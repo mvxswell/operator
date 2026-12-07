@@ -1,9 +1,9 @@
 {
-  "_note": "Settings for the Grok Bot Savings Tracker. Mirrors MONTH / RATES / SOURCES / MISSES in build_roi.py. Refresh with: npm run savings:sync -- <grokbot_roi.csv> --meta <build_roi.py>",
+  "_note": "Settings for the Grok Bot Savings Tracker. Mirrors MONTH / RATES / SOURCES / MISSES in build_roi.py. months lists every billed month; month is the current one. Refresh with: npm run savings:sync -- <grokbot_roi.csv> --meta <build_roi.py>",
   "month": {
-    "n": 1,
-    "start": "2026-11-02",
-    "end": "2026-12-01",
+    "n": 2,
+    "start": "2026-12-02",
+    "end": "2026-12-31",
     "spend": 300,
     "plans": [
       200,
@@ -187,5 +187,27 @@
   "publicRepos": [
     "mvxswell/operator",
     "mvxswell/tonnagecheck"
+  ],
+  "months": [
+    {
+      "n": 1,
+      "start": "2026-11-02",
+      "end": "2026-12-01",
+      "spend": 300,
+      "plans": [
+        200,
+        100
+      ]
+    },
+    {
+      "n": 2,
+      "start": "2026-12-02",
+      "end": "2026-12-31",
+      "spend": 300,
+      "plans": [
+        200,
+        100
+      ]
+    }
   ]
 }

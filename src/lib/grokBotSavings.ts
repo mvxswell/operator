@@ -21,7 +21,12 @@ export type SavingsRevenue = { date: string; business: string; source: string; a
 export type SavingsMiss = { date: string; title: string; detail: string; label: string; tone: string };
 export type SavingsRate = { role: string; rate: number; basis: string; source: string };
 export type SavingsSource = { key: string; title: string; site: string; href: string };
-export type SavingsData = { summary: SavingsSummary; tasks: SavingsTask[]; revenue: SavingsRevenue[]; misses: SavingsMiss[]; rates: SavingsRate[]; sources: SavingsSource[] };
+export type SavingsData = { summary: SavingsSummary; history?: SavingsSummary[]; tasks: SavingsTask[]; revenue: SavingsRevenue[]; misses: SavingsMiss[]; rates: SavingsRate[]; sources: SavingsSource[] };
+
+/** Tasks that fall inside a month summary's start..as_of window. */
+export function tasksInMonth(tasks: SavingsTask[], s: SavingsSummary): SavingsTask[] {
+  return tasks.filter((t) => s.start <= t.date && t.date <= s.as_of);
+}
 
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const str = (v: unknown): v is string => typeof v === "string";
@@ -41,15 +46,21 @@ const isMiss = (v: unknown): v is SavingsMiss => obj(v) && isoDate(v.date) && st
 const isRate = (v: unknown): v is SavingsRate => obj(v) && str(v.role) && num(v.rate) && str(v.basis);
 const isSource = (v: unknown): v is SavingsSource => obj(v) && str(v.title) && str(v.site) && safeHref(v.href) !== "";
 
+const isSummary = (v: unknown): v is SavingsSummary => {
+  if (!obj(v)) return false;
+  const nums = ["month", "day", "days", "spend", "prorated", "total", "hours", "credited", "net_full", "net_pro", "ratio_full", "ratio_pro",
+    "revenue", "revenue_count", "return_full", "return_pro"];
+  return nums.every((k) => num(v[k])) && isoDate(v.start) && isoDate(v.end) && isoDate(v.as_of)
+    && arr(v.plans, num) && arr(v.by_role, isAgg) && arr(v.by_biz, isAgg) && arr(v.revenue_by_biz, isRevAgg);
+};
+
 export function isSavingsData(v: unknown): v is SavingsData {
   if (!obj(v) || !obj(v.summary)) return false;
   const s = v.summary;
-  const nums = ["month", "day", "days", "spend", "prorated", "total", "hours", "credited", "net_full", "net_pro", "ratio_full", "ratio_pro",
-    "revenue", "revenue_count", "return_full", "return_pro"];
-  return nums.every((k) => num(s[k])) && isoDate(s.start) && isoDate(s.end) && isoDate(s.as_of)
-    && arr(s.plans, num) && arr(s.by_role, isAgg) && arr(s.by_biz, isAgg) && arr(s.revenue_by_biz, isRevAgg)
+  return isSummary(s)
     && arr(v.revenue, isRevenue) && (v.revenue as unknown[]).length === s.revenue_count
-    && arr(v.tasks, isTask) && arr(v.misses, isMiss) && arr(v.rates, isRate) && arr(v.sources, isSource);
+    && arr(v.tasks, isTask) && arr(v.misses, isMiss) && arr(v.rates, isRate) && arr(v.sources, isSource)
+    && (v.history === undefined || arr(v.history, isSummary));
 }
 
 /** Only https links leave the page (rate sources and public PRs). */

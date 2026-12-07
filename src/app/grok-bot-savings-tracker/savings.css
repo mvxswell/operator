@@ -114,3 +114,9 @@ to{transform:scaleX(1);transform-origin:left}
 @media (prefers-reduced-motion:reduce){
 .gb-savings .chip.live::before,.gb-savings .barrow .bt i{animation:none}
 }
+
+.gb-savings .chip.done{color:var(--pos);background:var(--pos-soft);border-color:#52d18b33}
+.gb-savings .closed-month{margin-top:28px}
+.gb-savings .closed-month>.sechead{margin-bottom:12px}
+.gb-savings .month.closed .fill{background:linear-gradient(90deg,#2f6a4a,var(--pos));box-shadow:0 0 18px #52d18b44}
+.gb-savings .kpis-compact .kpi .v{font-size:clamp(18px,5.4vw,22px)}

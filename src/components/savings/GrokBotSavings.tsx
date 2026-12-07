@@ -2,7 +2,7 @@ import Link from "next/link";
 import savingsJson from "@/data/grokBotSavings.json";
 import {
   hoursLabel, isSavingsData, monthStatus, niceDate, ratio, safeHref, signedUsd, usd,
-  type SavingsAgg, type SavingsData,
+  type SavingsAgg, type SavingsData, type SavingsSummary,
 } from "@/lib/grokBotSavings";
 
 if (!isSavingsData(savingsJson)) throw new Error("grokBotSavings.json does not match the expected shape; re-run npm run savings:sync");
@@ -26,14 +26,89 @@ function Bars({ items }: { items: SavingsAgg[] }) {
   );
 }
 
+function MonthBanner({ s, closed }: { s: SavingsSummary; closed?: boolean }) {
+  const status = monthStatus(s);
+  return (
+    <section className={closed ? "panel panel-depth month closed" : "panel panel-depth month"} aria-label={`Month ${s.month} ${status.inProgress ? "progress" : "final scorecard"}`}>
+      <div className="row">
+        <p className="lbl">Month {s.month} · {niceDate(s.start)} to {niceDate(s.end, true)}</p>
+        <p className="lbl mono">{status.inProgress ? `Day ${s.day} of ${s.days}` : `Final · ${s.days} days`}</p>
+      </div>
+      <div className="track" role="progressbar" aria-valuemin={0} aria-valuemax={s.days} aria-valuenow={s.day} aria-label={`Day ${s.day} of ${s.days}`}>
+        <div className="fill" style={{ width: `${status.pct}%` }} />
+      </div>
+      <p className="fine">
+        {status.inProgress
+          ? `Month ${s.month} is in progress. The real scorecard is the full month against the full ${usd(s.spend)}, posted after ${niceDate(s.end)}.`
+          : `Month ${s.month} is complete. This is the full month against the full ${usd(s.spend)}.`}
+        {" "}Data as of {niceDate(s.as_of, true)}.
+      </p>
+    </section>
+  );
+}
+
+function Kpis({ s, compact }: { s: SavingsSummary; compact?: boolean }) {
+  const plans = s.plans.length ? s.plans.map((p) => usd(p)).join(" + ") + " plans" : "Monthly plans";
+  const status = monthStatus(s);
+  return (
+    <>
+      <section className={compact ? "kpis kpis-compact" : "kpis"} aria-label={compact ? `Month ${s.month} final numbers` : "Headline numbers"}>
+        <div className="kpi panel panel-depth">
+          <p className="lbl">Spend</p>
+          <p className="v mono">{usd(s.spend)}</p>
+          <p className="s">{plans}{status.inProgress ? ` · ${usd(s.prorated, true)} prorated to day ${s.day}` : " · full month"}</p>
+        </div>
+        <div className="kpi panel panel-depth">
+          <p className="lbl">Savings <span className="tag est">est.</span></p>
+          <p className="v mono acc">{usd(s.total)}</p>
+          <p className="s">{hoursLabel(s.hours)} of freelancer time · {s.credited} credited {s.credited === 1 ? "task" : "tasks"}</p>
+        </div>
+        <div className="kpi panel panel-depth">
+          <p className="lbl">Revenue earned</p>
+          <p className={s.revenue > 0 ? "v mono pos" : "v mono"}>{usd(s.revenue)}</p>
+          <p className="s">{s.revenue_count ? `${s.revenue_count} received ${s.revenue_count === 1 ? "payment" : "payments"}, with evidence` : "Received money only. Nothing yet."}</p>
+        </div>
+        <div className="kpi panel panel-depth hero-kpi">
+          <div className="topline" />
+          <p className="lbl">Total return</p>
+          <p className={s.return_full >= 0 ? "v mono pos" : "v mono neg"}>{signedUsd(s.return_full)}</p>
+          <p className="s">savings + revenue − {usd(s.spend)}</p>
+        </div>
+      </section>
+      <p className="net fine">
+        {s.total > 0 ? <>Savings are {ratio(s.ratio_full)} the full {usd(s.spend)} month{status.inProgress ? <> ({ratio(s.ratio_pro)} vs prorated spend). Against spend prorated to day {s.day}, the total return is <b className={s.return_pro >= 0 ? "pos" : "neg"}>{signedUsd(s.return_pro)}</b>.</> : "."}</> : null}
+        {s.total > 0 && !status.inProgress ? <> Total return is <b className={s.return_full >= 0 ? "pos" : "neg"}>{signedUsd(s.return_full)}</b>.</> : null}
+      </p>
+    </>
+  );
+}
+
+function Breakdowns({ s }: { s: SavingsSummary }) {
+  if (!(s.total > 0)) return null;
+  return (
+    <section className="grid2">
+      <div className="panel panel-depth" id={`role-${s.month}`}>
+        <div className="sechead"><div><p className="eyebrow">By role</p><h2>Who I didn&apos;t have to hire</h2></div></div>
+        <Bars items={s.by_role} />
+        <p className="fine">What each role would cost for the same hours, at the rates below.</p>
+      </div>
+      <div className="panel panel-depth" id={`business-${s.month}`}>
+        <div className="sechead"><div><p className="eyebrow">By business</p><h2>Where the work went</h2></div></div>
+        <Bars items={s.by_biz} />
+      </div>
+    </section>
+  );
+}
+
 /** Server-rendered from the committed JSON: no client JS, no network calls. */
 export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
   const S = data.summary;
+  const history = data.history ?? [];
   const status = monthStatus(S);
-  const hasValue = S.total > 0;
   const tasks = data.tasks;
-  const plans = S.plans.length ? S.plans.map((p) => usd(p)).join(" + ") + " plans" : "Monthly plans";
   const sourceByKey = Object.fromEntries(data.sources.map((s) => [s.key, s]));
+  const months = [...history, S];
+  const asOf = [S.as_of, ...history.map((h) => h.as_of)].sort().at(-1) ?? S.as_of;
 
   return (
     <div className="gb-savings" data-rows={tasks.length}>
@@ -45,66 +120,28 @@ export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
           <div className="chips">
             <span className="chip est">Estimates</span>
             <span className={status.inProgress ? "chip live" : "chip"}>{status.label}</span>
+            {history.map((h) => {
+              const st = monthStatus(h);
+              return <span key={h.month} className="chip done">{st.label}</span>;
+            })}
           </div>
         </header>
 
-        <section className="panel panel-depth month" aria-label={`Month ${S.month} progress`}>
-          <div className="row">
-            <p className="lbl">Month {S.month} · {niceDate(S.start)} to {niceDate(S.end, true)}</p>
-            <p className="lbl mono">Day {S.day} of {S.days}</p>
-          </div>
-          <div className="track" role="progressbar" aria-valuemin={0} aria-valuemax={S.days} aria-valuenow={S.day} aria-label={`Day ${S.day} of ${S.days}`}>
-            <div className="fill" style={{ width: `${status.pct}%` }} />
-          </div>
-          <p className="fine">
-            {status.inProgress
-              ? `Month ${S.month} is in progress. The real scorecard is the full month against the full ${usd(S.spend)}, posted after ${niceDate(S.end)}.`
-              : `Month ${S.month} is complete. This is the full month against the full ${usd(S.spend)}.`}
-            {" "}Data as of {niceDate(S.as_of, true)}.
-          </p>
-        </section>
+        <MonthBanner s={S} />
+        <Kpis s={S} />
+        <Breakdowns s={S} />
 
-        <section className="kpis" aria-label="Headline numbers">
-          <div className="kpi panel panel-depth">
-            <p className="lbl">Spend</p>
-            <p className="v mono">{usd(S.spend)}</p>
-            <p className="s">{plans} · {usd(S.prorated, true)} prorated to day {S.day}</p>
-          </div>
-          <div className="kpi panel panel-depth">
-            <p className="lbl">Savings <span className="tag est">est.</span></p>
-            <p className="v mono acc">{usd(S.total)}</p>
-            <p className="s">{hoursLabel(S.hours)} of freelancer time · {S.credited} credited {S.credited === 1 ? "task" : "tasks"}</p>
-          </div>
-          <div className="kpi panel panel-depth">
-            <p className="lbl">Revenue earned</p>
-            <p className={S.revenue > 0 ? "v mono pos" : "v mono"}>{usd(S.revenue)}</p>
-            <p className="s">{S.revenue_count ? `${S.revenue_count} received ${S.revenue_count === 1 ? "payment" : "payments"}, with evidence` : "Received money only. Nothing yet."}</p>
-          </div>
-          <div className="kpi panel panel-depth hero-kpi">
-            <div className="topline" />
-            <p className="lbl">Total return</p>
-            <p className={S.return_full >= 0 ? "v mono pos" : "v mono neg"}>{signedUsd(S.return_full)}</p>
-            <p className="s">savings + revenue − {usd(S.spend)}</p>
-          </div>
-        </section>
-        <p className="net fine">
-          {hasValue ? <>Savings are {ratio(S.ratio_full)} the full {usd(S.spend)} month ({ratio(S.ratio_pro)} vs prorated spend). </> : null}
-          Against spend prorated to day {S.day}, the total return is <b className={S.return_pro >= 0 ? "pos" : "neg"}>{signedUsd(S.return_pro)}</b>.
-        </p>
-
-        {hasValue ? (
-          <section className="grid2">
-            <div className="panel panel-depth" id="role">
-              <div className="sechead"><div><p className="eyebrow">By role</p><h2>Who I didn&apos;t have to hire</h2></div></div>
-              <Bars items={S.by_role} />
-              <p className="fine">What each role would cost for the same hours, at the rates below.</p>
+        {history.map((h) => (
+          <section key={h.month} className="closed-month" aria-label={`Month ${h.month} final scorecard`}>
+            <div className="sechead">
+              <div><p className="eyebrow">Month {h.month} final</p><h2>Closed scorecard against the full {usd(h.spend)}</h2></div>
+              <span className="badge">{signedUsd(h.return_full)} · {ratio(h.ratio_full)}</span>
             </div>
-            <div className="panel panel-depth" id="business">
-              <div className="sechead"><div><p className="eyebrow">By business</p><h2>Where the work went</h2></div></div>
-              <Bars items={S.by_biz} />
-            </div>
+            <MonthBanner s={h} closed />
+            <Kpis s={h} compact />
+            <Breakdowns s={h} />
           </section>
-        ) : null}
+        ))}
 
         <section className="panel panel-depth" id="log">
           <div className="sechead">
@@ -115,6 +152,7 @@ export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
             <ol className="tasks">
               {tasks.map((t, i) => {
                 const href = t.evidence.href ? safeHref(t.evidence.href) : "";
+                const month = months.find((m) => m.start <= t.date && t.date <= m.end);
                 return (
                   <li key={i} className={t.value > 0 ? "task" : "task zero"}>
                     <div className="row">
@@ -123,6 +161,7 @@ export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
                     </div>
                     <div className="tags">
                       <span className="tag">{niceDate(t.date)}</span>
+                      {month ? <span className="tag">Month {month.month}</span> : null}
                       <span className="tag">{t.business}</span>
                       <span className="tag">{t.bot}</span>
                       {t.value > 0 ? <span className="tag">{t.role} · {hoursLabel(t.hours)} × {usd(t.rate)}/h</span> : <span className="tag vl">No credit</span>}
@@ -185,12 +224,13 @@ export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
           </section>
         ) : null}
 
+
         <section className="panel panel-depth" id="method">
           <div className="sechead"><div><p className="eyebrow">Methodology</p><h2>How the numbers work</h2></div><span className="chip est">Estimates</span></div>
           <div className="method">
             <p>Value is hours times rate. Hours are a conservative guess at what a competent freelancer would bill, not how long the bot took. A task is logged only if a merged PR, a file or a bot log entry backs it. Code written by Cursor cloud agents, or built and deployed by the bots themselves, gets full developer credit. Code written by Claude Code or Codex gets only spec-and-review time at the project manager rate. Unused drafts and abandoned work are logged at $0 until they&apos;re used.</p>
             <p>Revenue counts only money actually received, with evidence (a payment, payout or royalty record). Pending, invoiced, pledged or projected money never counts. Savings and revenue are kept as separate figures, and total return is savings plus revenue minus the {usd(S.spend)} spend.</p>
-            <p>Month {S.month} runs {niceDate(S.start)} to {niceDate(S.end, true)} ({S.days} days). Spend is {usd(S.spend)} for the month: {plans.toLowerCase()}. Nothing before {niceDate(S.start)} counts. Rows marked &ldquo;inferred&rdquo; credit the bot that most likely did the work. The plan&apos;s usage is shared with other apps, so some of the {usd(S.spend)} may pay for things this tracker doesn&apos;t cover. Updated weekly.</p>
+            <p>Month {S.month} runs {niceDate(S.start)} to {niceDate(S.end, true)} ({S.days} days). Spend is {usd(S.spend)} for the month: {(S.plans.length ? S.plans.map((p) => usd(p)).join(" + ") + " plans" : "Monthly plans").toLowerCase()}. Each month is scored on its own. Closed months are posted as a final scorecard against the full {usd(S.spend)}. Nothing before {niceDate(months[0]?.start ?? S.start)} counts. Rows marked &ldquo;inferred&rdquo; credit the bot that most likely did the work. The plan&apos;s usage is shared with other apps, so some of the {usd(S.spend)} may pay for things this tracker doesn&apos;t cover. Updated weekly.</p>
           </div>
           <div className="rates">
             <div className="rrow rh"><span>Role</span><span>Rate used</span><span>Basis</span></div>
@@ -206,14 +246,14 @@ export function GrokBotSavings({ data = DATA }: { data?: SavingsData }) {
               );
             })}
           </div>
-          <p className="fine">Mid-range US freelance or median rates, loaded {niceDate(S.start, true)}. Sources: {data.sources.map((s, i) => (
+          <p className="fine">Mid-range US freelance or median rates, loaded {niceDate(months[0]?.start ?? S.start, true)}. Sources: {data.sources.map((s, i) => (
             <span key={s.key}>{i ? " · " : ""}<a href={safeHref(s.href)} {...ext}>{s.site}: {s.title}</a></span>
           ))}.</p>
         </section>
 
         <footer className="foot">
           <p><b>Estimates, not invoices.</b> These figures estimate what the same work would have cost from a freelancer. They aren&apos;t money saved in a bank account, and real quotes vary.</p>
-          <p className="fine"><Link href="/">ThinkOperator</Link> · Data as of {niceDate(S.as_of, true)}</p>
+          <p className="fine"><Link href="/">ThinkOperator</Link> · Data as of {niceDate(asOf, true)}</p>
         </footer>
       </div>
     </div>

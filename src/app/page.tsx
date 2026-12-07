@@ -179,7 +179,7 @@ export default function HomePage() {
               <div><dt>Revenue</dt><dd className="tabular">{usd(savings.revenue)}</dd></div>
               <div><dt>Spend</dt><dd className="tabular">{usd(savings.spend)}</dd></div>
             </dl>
-            <p className="hh-card-foot">{ratio(savings.ratio_full)} value per dollar · estimates · as of {niceDate(savings.as_of)}<span className="hh-arrow">→</span></p>
+            <p className="hh-card-foot">{ratio(savings.ratio_full)} value per dollar · estimates · as of {niceDate(savings.as_of)}{(savingsJson.history ?? []).length ? ` · Month ${savingsJson.history[0].month} final ${signedUsd(savingsJson.history[0].return_full)}` : ""}<span className="hh-arrow">→</span></p>
           </Link>
           <TogiHomeCard togi={togi} />
         </div>
