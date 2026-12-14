@@ -120,26 +120,26 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
   assert.equal(S.revenue, 0); assert.equal(S.revenue_count, 0); assert.deepEqual(S.revenue_by_biz, []);
   assert.equal(S.return_full, S.net_full); assert.equal(S.return_full, -140);
   assert.equal(S.return_pro, 150);
-  // Committed ledger through Dec 7, 2026: Month 2 in progress, Month 1 closed. Header-only revenue, so return equals net.
+  // Committed ledger through Dec 14, 2026: Month 2 in progress, Month 1 closed. Header-only revenue, so return equals net.
   assert.equal(data.summary.month, 2);
-  assert.equal(data.summary.as_of, "2026-12-07");
-  assert.equal(data.summary.day, 6);
+  assert.equal(data.summary.as_of, "2026-12-14");
+  assert.equal(data.summary.day, 13);
   assert.equal(data.summary.days, 30);
-  assert.equal(data.summary.prorated, 60);
-  assert.equal(data.summary.total, 592.5);
-  assert.equal(data.summary.hours, 18.5);
-  assert.equal(data.summary.credited, 17);
-  assert.equal(data.tasks.length, 225);
-  assert.equal(data.tasks.filter((t) => t.value === 0).length, 40);
+  assert.equal(data.summary.prorated, 130);
+  assert.equal(data.summary.total, 755);
+  assert.equal(data.summary.hours, 23.5);
+  assert.equal(data.summary.credited, 23);
+  assert.equal(data.tasks.length, 237);
+  assert.equal(data.tasks.filter((t) => t.value === 0).length, 46);
   assert.equal(data.summary.revenue, 0); assert.deepEqual(data.revenue, []);
-  assert.equal(data.summary.return_full, 292.5); assert.equal(data.summary.net_full, 292.5);
-  assert.equal(data.summary.return_pro, 532.5);
+  assert.equal(data.summary.return_full, 455); assert.equal(data.summary.net_full, 455);
+  assert.equal(data.summary.return_pro, 625);
   assert.equal(data.summary.by_role.length, 3);
   assert.equal(data.summary.by_biz.length, 4);
   assert.deepEqual(Object.fromEntries(data.summary.by_biz.map((b) => [b.label, b.value])), {
-    TonnageCheck: 240, Ops: 165, ThinkOperator: 135, BimmerQuote: 52.5,
+    TonnageCheck: 240, Ops: 195, ThinkOperator: 180, BimmerQuote: 140,
   });
-  for (const [label, value] of [["Data analyst", 420], ["Web developer", 120], ["SEO specialist", 52.5]]) {
+  for (const [label, value] of [["Data analyst", 495], ["Web developer", 120], ["SEO specialist", 140]]) {
     assert.equal(data.summary.by_role.find((r) => r.label === label).value, value, label);
   }
   assert.equal((data.history ?? []).length, 1);
@@ -169,7 +169,7 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
     assert.ok(M1.by_biz.some((b) => b.label === label), label);
   }
   assert.equal(lib.monthStatus(M1).label, "Month 1 complete · 30 days");
-  assert.equal(lib.monthStatus(data.summary).label, "Month 2 in progress · Day 6 of 30");
+  assert.equal(lib.monthStatus(data.summary).label, "Month 2 in progress · Day 13 of 30");
 });
 
 test("revenue: header-only file is valid and counts nothing", async () => {
