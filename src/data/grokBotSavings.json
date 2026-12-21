@@ -4,32 +4,32 @@
     "month": 2,
     "start": "2026-12-02",
     "end": "2026-12-31",
-    "as_of": "2026-12-14",
-    "day": 13,
+    "as_of": "2026-12-21",
+    "day": 20,
     "days": 30,
     "spend": 300,
     "plans": [
       200,
       100
     ],
-    "prorated": 130,
-    "total": 755,
-    "hours": 23.5,
-    "credited": 23,
-    "net_full": 455,
-    "net_pro": 625,
-    "ratio_full": 2.5166666666666666,
-    "ratio_pro": 5.8076923076923075,
+    "prorated": 200,
+    "total": 982.5,
+    "hours": 30.5,
+    "credited": 32,
+    "net_full": 682.5,
+    "net_pro": 782.5,
+    "ratio_full": 3.275,
+    "ratio_pro": 4.9125,
     "by_role": [
       {
         "label": "Data analyst",
-        "value": 495,
-        "hours": 16.5
+        "value": 600,
+        "hours": 20
       },
       {
         "label": "SEO specialist",
-        "value": 140,
-        "hours": 4
+        "value": 262.5,
+        "hours": 7.5
       },
       {
         "label": "Web developer",
@@ -39,31 +39,31 @@
     ],
     "by_biz": [
       {
+        "label": "BimmerQuote",
+        "value": 262.5,
+        "hours": 7.5
+      },
+      {
+        "label": "ThinkOperator",
+        "value": 255,
+        "hours": 8.5
+      },
+      {
         "label": "TonnageCheck",
         "value": 240,
         "hours": 7
       },
       {
         "label": "Ops",
-        "value": 195,
-        "hours": 6.5
-      },
-      {
-        "label": "ThinkOperator",
-        "value": 180,
-        "hours": 6
-      },
-      {
-        "label": "BimmerQuote",
-        "value": 140,
-        "hours": 4
+        "value": 225,
+        "hours": 7.5
       }
     ],
     "revenue": 0,
     "revenue_count": 0,
     "revenue_by_biz": [],
-    "return_full": 455,
-    "return_pro": 625
+    "return_full": 682.5,
+    "return_pro": 782.5
   },
   "history": [
     {
@@ -4024,6 +4024,150 @@
         "kind": "pr",
         "label": "PR #49",
         "href": "https://github.com/mvxswell/operator/pull/49"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Weekly search report (Dec 8-14 vs prior week) + ideas board update",
+      "role": "SEO specialist",
+      "hours": 1,
+      "rate": 35,
+      "value": 35,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Competitor URL snapshot (bimmerbench)",
+      "role": "SEO specialist",
+      "hours": 0.5,
+      "rate": 35,
+      "value": 17.5,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "/togi/ recrawl check: Google recrawled /togi/ on Dec 16; still indexed, brand positions held",
+      "role": "Data analyst",
+      "hours": 0.5,
+      "rate": 30,
+      "value": 15,
+      "credit": "Full",
+      "issues": "Read-only; no site change needed",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Togi tracker data updates, Dec 15-17: new side quest, trade recap and stance posts added to the live tracker feed",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "Estimate; live on the public tracker feed that /togi/ reads",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "bot": "Side Hustle CEO",
+      "business": "Ops",
+      "task": "Daily rundowns and wrap-ups, Dec 14-20 (one modest entry for a quiet week)",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "Quiet week; daily files mostly repeated open decisions",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Site health crawl and report",
+      "role": "SEO specialist",
+      "hours": 1,
+      "rate": 35,
+      "value": 35,
+      "credit": "Full",
+      "issues": "Report only; nothing on the site changed",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "bot": "BimmerQuote CEO",
+      "business": "BimmerQuote",
+      "task": "Weekly Search Console pull and verdict (Dec 14-20 vs prior week)",
+      "role": "SEO specialist",
+      "hours": 0.5,
+      "rate": 35,
+      "value": 17.5,
+      "credit": "Full",
+      "issues": "Estimate; weekly search report for this week not written yet",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "bot": "SEO & AEO Desk",
+      "business": "BimmerQuote",
+      "task": "Topic watch: competitor snapshot + ideas board watch item (8 new competitor URLs)",
+      "role": "SEO specialist",
+      "hours": 0.5,
+      "rate": 35,
+      "value": 17.5,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "bot": "ThinkOperator CEO",
+      "business": "ThinkOperator",
+      "task": "Update the Grok Bot savings tracker through Dec 21",
+      "role": "Data analyst",
+      "hours": 1,
+      "rate": 30,
+      "value": 30,
+      "credit": "Full",
+      "issues": "",
+      "evidence": {
+        "kind": "file",
+        "label": "File on the box"
       }
     }
   ],
