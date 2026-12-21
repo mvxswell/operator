@@ -4166,8 +4166,9 @@
       "credit": "Full",
       "issues": "",
       "evidence": {
-        "kind": "file",
-        "label": "File on the box"
+        "kind": "pr",
+        "label": "PR #50",
+        "href": "https://github.com/mvxswell/operator/pull/50"
       }
     }
   ],
