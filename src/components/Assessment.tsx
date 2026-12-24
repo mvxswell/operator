@@ -296,6 +296,15 @@ function Run({ engine }: AssessmentProps & { engine: Engine }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, next]);
 
+  // Each new question starts at the top, in the window and in the mobile
+  // scenario area that scrolls on its own while the calculator dock is shown.
+  const questionId = current?.question.id;
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    const main = document.getElementById("main-content");
+    if (main) main.scrollTop = 0;
+  }, [questionId]);
+
   if (!current) return null;
 
   const revealed = phase === "feedback";
@@ -337,7 +346,8 @@ function Run({ engine }: AssessmentProps & { engine: Engine }) {
         revealed={revealed}
       />
 
-      {showCalculator ? <Calculator /> : null}
+      {/* Keyed by question so an open calculator sheet collapses on Next. */}
+      {showCalculator ? <Calculator key={questionId} /> : null}
 
       {revealed ? (
         <div data-quiz-feedback className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/92 backdrop-blur-md">
