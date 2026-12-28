@@ -120,26 +120,26 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
   assert.equal(S.revenue, 0); assert.equal(S.revenue_count, 0); assert.deepEqual(S.revenue_by_biz, []);
   assert.equal(S.return_full, S.net_full); assert.equal(S.return_full, -140);
   assert.equal(S.return_pro, 150);
-  // Committed ledger through Dec 21, 2026: Month 2 in progress, Month 1 closed. Header-only revenue, so return equals net.
+  // Committed ledger through Dec 28, 2026: Month 2 in progress, Month 1 closed. Header-only revenue, so return equals net.
   assert.equal(data.summary.month, 2);
-  assert.equal(data.summary.as_of, "2026-12-21");
-  assert.equal(data.summary.day, 20);
+  assert.equal(data.summary.as_of, "2026-12-28");
+  assert.equal(data.summary.day, 27);
   assert.equal(data.summary.days, 30);
-  assert.equal(data.summary.prorated, 200);
-  assert.equal(data.summary.total, 982.5);
-  assert.equal(data.summary.hours, 30.5);
-  assert.equal(data.summary.credited, 32);
-  assert.equal(data.tasks.length, 246);
+  assert.equal(data.summary.prorated, 270);
+  assert.equal(data.summary.total, 1105);
+  assert.equal(data.summary.hours, 34.5);
+  assert.equal(data.summary.credited, 36);
+  assert.equal(data.tasks.length, 250);
   assert.equal(data.tasks.filter((t) => t.value === 0).length, 46);
   assert.equal(data.summary.revenue, 0); assert.deepEqual(data.revenue, []);
-  assert.equal(data.summary.return_full, 682.5); assert.equal(data.summary.net_full, 682.5);
-  assert.equal(data.summary.return_pro, 782.5);
+  assert.equal(data.summary.return_full, 805); assert.equal(data.summary.net_full, 805);
+  assert.equal(data.summary.return_pro, 835);
   assert.equal(data.summary.by_role.length, 3);
   assert.equal(data.summary.by_biz.length, 4);
   assert.deepEqual(Object.fromEntries(data.summary.by_biz.map((b) => [b.label, b.value])), {
-    BimmerQuote: 262.5, ThinkOperator: 255, TonnageCheck: 240, Ops: 225,
+    ThinkOperator: 330, BimmerQuote: 280, Ops: 255, TonnageCheck: 240,
   });
-  for (const [label, value] of [["Data analyst", 600], ["SEO specialist", 262.5], ["Web developer", 120]]) {
+  for (const [label, value] of [["Data analyst", 705], ["SEO specialist", 280], ["Web developer", 120]]) {
     assert.equal(data.summary.by_role.find((r) => r.label === label).value, value, label);
   }
   assert.equal((data.history ?? []).length, 1);
@@ -169,7 +169,7 @@ test("revenue: no file means $0 revenue and return equals net", async () => {
     assert.ok(M1.by_biz.some((b) => b.label === label), label);
   }
   assert.equal(lib.monthStatus(M1).label, "Month 1 complete · 30 days");
-  assert.equal(lib.monthStatus(data.summary).label, "Month 2 in progress · Day 20 of 30");
+  assert.equal(lib.monthStatus(data.summary).label, "Month 2 in progress · Day 27 of 30");
 });
 
 test("revenue: header-only file is valid and counts nothing", async () => {
