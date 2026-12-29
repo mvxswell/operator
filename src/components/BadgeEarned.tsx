@@ -26,8 +26,16 @@ export function BadgeEarned() {
   });
 
   useEffect(() => {
-    document.body.style.paddingBottom = badges.length ? "11rem" : "";
+    // On phones the toast sits in the page flow under the nav, so it needs no
+    // reserved space at the bottom.
+    const desktop = window.matchMedia("(min-width: 640px)");
+    const update = () => {
+      document.body.style.paddingBottom = badges.length && desktop.matches ? "11rem" : "";
+    };
+    update();
+    desktop.addEventListener("change", update);
     return () => {
+      desktop.removeEventListener("change", update);
       document.body.style.paddingBottom = "";
     };
   }, [badges.length]);
@@ -35,7 +43,7 @@ export function BadgeEarned() {
   const heading = badges.length === 1 ? "Badge earned" : `${badges.length} badges earned`;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="badge-toast pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div
         role="status"
         aria-live="polite"

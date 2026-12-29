@@ -26,6 +26,14 @@ body:has([data-reading-page]) {
   .calculator-keys { margin-top: 8px; gap: 4px; }
 }
 
+/* Phones: the badge toast joins the page flow under the nav instead of
+   floating over the results (it covered the Share card). */
+@media (max-width: 639px) {
+  .badge-toast { position: static; order: 1; padding-bottom: 0; }
+  .badge-toast:has(> [role="status"]:not(.sr-only)) { padding-top: 1rem; }
+  body > main { order: 2; }
+}
+
 /*
  * Operator design tokens.
  *
